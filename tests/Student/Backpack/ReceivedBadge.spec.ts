@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`Reject received ${institution} badge`, async ({
+  test(`Reject received ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     backpackPage,
     adminPage,
   }) => {
@@ -28,7 +28,7 @@ institutionsWithoutHBO.forEach((institution) => {
     ).toBeVisible();
   });
 
-  test(`Accept received ${institution} badge`, async ({
+  test(`Accept received ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     backpackPage,
     adminPage,
   }) => {
@@ -72,7 +72,7 @@ institutionsWithoutHBO.forEach((institution) => {
     await expect(succBar).toBeVisible();
   });
 
-  test(`Have received ${institution} badge revoked`, async ({
+  test(`Have received ${institution} badge revoked`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     catalogPage,
     backpackPage,
     adminPage,

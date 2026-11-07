@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`See badge in ${institution} staff page`, async ({ adminPage }) => {
+  test(`See badge in ${institution} staff page`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({ adminPage }) => {
     // var
     const badgeName = 'Growth and Development';
 

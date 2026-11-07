@@ -2,7 +2,7 @@ import { expect, test } from '../../fixtures/loginFixture';
 import { institution, institutions } from '../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Login ${institution} issuer group admin`, async ({
+  test(`Login ${institution} issuer group admin`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     homePage,
     issuerPortalPage,
   }) => {
@@ -17,7 +17,7 @@ institutions.forEach((institution) => {
 });
 
 // Only tested once because logging in is already tested 3 times
-test('Logout WO issuer group admin', async ({ homePage, issuerPortalPage }) => {
+test('Logout WO issuer group admin', {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ homePage, issuerPortalPage }) => {
   // var
   const loggedInMenu = issuerPortalPage.page.locator('.expand-menu');
   const institution: institution = 'WO';

@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Edit ${institution} issuer`, async ({ adminPage }) => {
+  test(`Edit ${institution} issuer`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ adminPage }) => {
     // var
     var initialIssuerName = 'Initial issuer name';
     var editedIssuerName = 'Edited issuer name';

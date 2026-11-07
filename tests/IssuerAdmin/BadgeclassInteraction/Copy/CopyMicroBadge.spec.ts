@@ -2,7 +2,8 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Copy existing micro ${institution} edubadge`, async ({ adminPage }) => {
+  test(`Copy existing micro ${institution} edubadge`,{annotation: [{type: 'Copy existing micro', description: 'Use adminPage, which contains a browser context to navigate to the homepage, and click the Open the issuer portaal button. This navigates to the Issuer Portal page. Log in  Choose manage, select issuers, and search for Medicine. Add a new badge class and choose microcredential. Fill in the details and click Publish. Choose Copy badge class and Publish. Verify the title text. Press Copy badge class and then Publish. '}]}, async ({ 
+    adminPage }) => {
     // var
     const issuerGroupName = 'Medicine';
     var initialBadgeName = 'A new Medicine micro credential';

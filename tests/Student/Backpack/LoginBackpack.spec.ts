@@ -3,7 +3,7 @@ import { institutionsWithoutHBOAndMBO } from '../../../util/loginPossibilities';
 
 
 
-  test(`Login backpack with a new generated email for }`, async ({ backpackPage, page, browserName}) => {
+  test(`Login backpack with a new generated email for }`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({ backpackPage, page, browserName}) => {
     test.skip(browserName !== 'chromium', 'Deze test is alleen voor Chrome');
     await backpackPage.page.waitForTimeout(3000);
 

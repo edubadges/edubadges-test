@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Edit existing Regular ${institution} edubadge`, async ({
+  test(`Edit existing Regular ${institution} edubadge`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     adminPage,
   }) => {
     // var
@@ -42,7 +42,7 @@ institutions.forEach((institution) => {
     await expect(breadcrumbs.getByText(editedBadgeName)).toBeVisible();
   });
 
-  test(`Edit existing ${institution} micro credential`, async ({
+  test(`Edit existing ${institution} micro credential`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
   }) => {
     // var
@@ -82,7 +82,7 @@ institutions.forEach((institution) => {
     await expect(breadcrumbs.getByText(editedBadgeName)).toBeVisible();
   });
 
-  test(`Edit existing extra curricular ${institution} edubadge`, async ({
+  test(`Edit existing extra curricular ${institution} edubadge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
   }) => {
     // var

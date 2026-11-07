@@ -5,7 +5,7 @@ import {
 } from '../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`See existing ${institution} badge logged in`, async ({
+  test(`See existing ${institution} badge logged in`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     catalogPage,
   }) => {
     // var
@@ -35,7 +35,7 @@ institutionsWithoutHBO.forEach((institution) => {
     );
   });
 
-  test(`Request ${institution} badge`, async ({ catalogPage }) => {
+  test(`Request ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ catalogPage }) => {
     // var
     const badgeName = 'Group Dynamics';
     const succBar = catalogPage.page.getByText(
@@ -57,7 +57,7 @@ institutionsWithoutHBO.forEach((institution) => {
 });
 
 // only runs once because logging in is tested in a previous test
-test('Log out from catalog', async ({ catalogPage }) => {
+test('Log out from catalog', {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ catalogPage }) => {
   // var
   const badgeName = 'Introduction to Psychology';
   const institution: institution = 'WO';

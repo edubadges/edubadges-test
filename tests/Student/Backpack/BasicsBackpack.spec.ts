@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`Login at ${institution}`, async ({ backpackPage }) => {
+  test(`Login at ${institution}`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({ backpackPage }) => {
     // var
     const loggedInMenu = backpackPage.page.locator('.expand-menu');
     const backPackButton = backpackPage.page.getByText('My backpack').nth(1);
@@ -16,7 +16,7 @@ institutionsWithoutHBO.forEach((institution) => {
   });
 });
 
-test('Logout', async ({ backpackPage }) => {
+test('Logout', {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ backpackPage }) => {
   // var
   const loggedInMenu = backpackPage.page.locator('.expand-menu');
 
@@ -31,7 +31,7 @@ test('Logout', async ({ backpackPage }) => {
   await expect(loggedInMenu).not.toBeVisible();
 });
 
-test('See subcategories', async ({ backpackPage }) => {
+test('See subcategories',{annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({ backpackPage }) => {
   // var
   const maskedLocators = [backpackPage.page.locator('.content')];
 

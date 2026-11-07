@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Remove existing regular ${institution} badge`, async ({
+  test(`Remove existing regular ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
   }) => {
     // var
@@ -45,7 +45,7 @@ institutions.forEach((institution) => {
     await expect(adminPage.page.locator('td')).toHaveCount(0);
   });
 
-  test(`Remove existing extra curricular ${institution} badge`, async ({
+  test(`Remove existing extra curricular ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
   }) => {
     // var

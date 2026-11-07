@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/staffFixture';
 import { institutions } from '../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Try to invite ${institution} user as institution admin`, async ({
+  test(`Try to invite ${institution} user as institution admin`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
   }) => {
     // fail if correct account is missing. SHOULD BE CHANGED

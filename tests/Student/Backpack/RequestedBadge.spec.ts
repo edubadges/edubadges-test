@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutions } from '../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Can be denied a ${institution} badge`, async ({
+  test(`Can be denied a ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     catalogPage,
     backpackPage,
     adminPage,
@@ -36,7 +36,7 @@ institutions.forEach((institution) => {
     ).toBeVisible();
   });
 
-  test(`Receive a requested ${institution} badge`, async ({
+  test(`Receive a requested ${institution} badge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     catalogPage,
     backpackPage,
     adminPage,

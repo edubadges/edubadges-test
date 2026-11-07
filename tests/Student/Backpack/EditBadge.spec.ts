@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`Reject accepted ${institution} badge`, async ({
+  test(`Reject accepted ${institution} badge`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     backpackPage,
     adminPage,
   }) => {

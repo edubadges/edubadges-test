@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Create new ${institution} issuer`, async ({ adminPage }) => {
+  test(`Create new ${institution} issuer`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({ adminPage }) => {
     // var
     var newIssuerName = 'New WO Issuer';
     const existingIssuergroupName = 'Medicine';

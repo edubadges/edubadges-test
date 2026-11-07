@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`Make ${institution} edubadge public`, async ({
+  test(`Make ${institution} edubadge public`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     catalogPage,
     backpackPage,
     adminPage,
@@ -46,7 +46,7 @@ institutionsWithoutHBO.forEach((institution) => {
     );
   });
 
-  test(`Share public ${institution} edubadge`, async ({
+  test(`Share public ${institution} edubadge`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     catalogPage,
     backpackPage,
     adminPage,

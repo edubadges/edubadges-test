@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/staffFixture';
 import { institutions } from '../../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Delete ${institution} issuer`, async ({ adminPage }) => {
+  test(`Delete ${institution} issuer`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({ adminPage }) => {
     // var
     var issuerName = 'Issuer to remove';
     const existingIssuergroupName = 'Medicine';

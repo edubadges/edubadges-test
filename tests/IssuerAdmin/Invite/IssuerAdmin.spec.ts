@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/staffFixture';
 import { institutions } from '../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Accept ${institution} Issuer admin invite`, async ({
+  test(`Accept ${institution} Issuer admin invite`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     adminPage,
     extraStaffLoginPage,
     testdata,

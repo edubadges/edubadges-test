@@ -2,7 +2,7 @@ import { expect, test } from '../../../fixtures/staffFixture';
 import { institutions } from '../../../util/loginPossibilities';
 
 institutions.forEach((institution) => {
-  test(`Accept ${institution} Issuergroup admin invite`, async ({
+  test(`Accept ${institution} Issuergroup admin invite`,{annotation: [{type: 'title documenatation', description: 'short description of the test'}]}, async ({
     adminPage,
     extraStaffLoginPage,
     testdata,
@@ -34,7 +34,7 @@ institutions.forEach((institution) => {
     await extraStaffLoginPage.validateLoginSuccessful();
   });
 
-  test(`Update ${institution} issuergroup admin rights`, async ({
+  test(`Update ${institution} issuergroup admin rights`, {annotation: [{type: 'title documenatation', description: 'short description of the test'}]},async ({
     extraStaffLoginPage,
     adminPage,
     testdata,
