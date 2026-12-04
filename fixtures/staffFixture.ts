@@ -15,7 +15,13 @@ type EdubadgeFixture = {
 
 export const test = base.extend<EdubadgeFixture>({
   /** The main page, should login first */
-  adminPage: async ({ page, testdata }, use) => {
+  adminPage: async ({ page, testdata, browser }, use) => {
+
+      var adminContext = await browser.newContext({
+      baseURL: process.env.BASE_URL,
+    });
+    var page = await adminContext.newPage();
+
     // Set up the fixture.
     const homePage = new HomePage(page, testdata);
     await homePage.navigateToHomePage();
@@ -29,7 +35,9 @@ export const test = base.extend<EdubadgeFixture>({
   },
   catalogPage: async ({ browser, testdata }, use) => {
     // Set up the fixture.
-    var catalogContext = await browser.newContext();
+    var catalogContext = await browser.newContext({
+      baseURL: process.env.BASE_URL,
+    });
     var page = await catalogContext.newPage();
 
     const homePage = new HomePage(page, testdata);
@@ -46,12 +54,15 @@ export const test = base.extend<EdubadgeFixture>({
     // Set up the fixture.
     testdata.testCaseName = testInfo.title;
 
-    var backpackContext = await browser.newContext();
+    var backpackContext = await browser.newContext({
+      baseURL: process.env.BASE_URL_BACKPACK,
+    });
     var page = await backpackContext.newPage();
 
     const homePage = new HomePage(page, testdata);
     await homePage.navigateToHomePage();
-    await homePage.openBackpack();
+    await homePage.page.getByRole('heading', { name: 'Login with eduID (NL) test' }).click();
+    //await homePage.openBackpack();
     const backpackPage = new BackpackPage(page, testdata);
 
     // Use the fixture value in the test.
@@ -73,7 +84,9 @@ export const test = base.extend<EdubadgeFixture>({
   /** Additional staff page to use for testing */
   extraStaffLoginPage: async ({ browser, testdata }, use) => {
     // Set up the fixture.
-    const newStaffContext = await browser.newContext();
+    const newStaffContext = await browser.newContext({ 
+      baseURL: process.env.BASE_URL
+   });
     const page = await newStaffContext.newPage();
     const homePage = new HomePage(page, testdata);
     await homePage.navigateToHomePage();

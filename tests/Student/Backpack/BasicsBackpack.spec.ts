@@ -2,17 +2,16 @@ import { expect, test } from '../../../fixtures/studentFixture';
 import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 
 institutionsWithoutHBO.forEach((institution) => {
-  test(`Login at ${institution}`, async ({ backpackPage }) => {
-    // var
-    const loggedInMenu = backpackPage.page.locator('.expand-menu');
-    const backPackButton = backpackPage.page.getByText('My backpack').nth(1);
+
+
+  test.only(`Login at ${institution}`, async ({ backpackPage , }) => {
 
     // test
-    await backpackPage.login(institution);
+    await backpackPage.loginBackPack(institution);
 
     // validate
-    await expect(loggedInMenu).toBeVisible();
-    await expect(backPackButton).toBeVisible();
+    await backpackPage.page.waitForTimeout(1000);
+    await expect(backpackPage.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
   });
 });
 
@@ -21,14 +20,17 @@ test('Logout', async ({ backpackPage }) => {
   const loggedInMenu = backpackPage.page.locator('.expand-menu');
 
   // setup
-  await backpackPage.login('WO', 3);
+  await backpackPage.loginBackPack('WO', 3);
 
   // test
-  await loggedInMenu.click();
-  await loggedInMenu.getByText('Logout').click();
+  await expect(backpackPage.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
+  await backpackPage.page.getByRole('button', { name: 'Account Tab 4 of' }).dblclick();
+  await backpackPage.page.waitForTimeout(3000);
+  await backpackPage.page.getByRole('button', { name: 'Log out' }).click();
+
 
   // validate
-  await expect(loggedInMenu).not.toBeVisible();
+  await expect(backpackPage.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).not.toBeVisible();;
 });
 
 test('See subcategories', async ({ backpackPage }) => {
@@ -36,10 +38,12 @@ test('See subcategories', async ({ backpackPage }) => {
   const maskedLocators = [backpackPage.page.locator('.content')];
 
   // setup
-  await backpackPage.login('WO', 3);
+  await backpackPage.loginBackPack('WO', 3);
 
   // test & validate
-  await backpackPage.openBadgeRequests();
+  await expect(backpackPage.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
+
+  
   await expect(backpackPage.page).toHaveScreenshot('RequestsBackpack.png', {
     mask: maskedLocators, maxDiffPixelRatio: 0.01,
   });

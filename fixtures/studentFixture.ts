@@ -26,7 +26,9 @@ export const test = base.extend<CatalogFixture>({
   },
   catalogPage: async ({ browser, testdata }, use) => {
     // Set up the fixture.
-    var catalogContext = await browser.newContext();
+    var catalogContext = await browser.newContext({
+      baseURL: process.env.BASE_URL,
+    });
     var page = await catalogContext.newPage();
 
     const homePage = new HomePage(page, testdata);
@@ -43,12 +45,15 @@ export const test = base.extend<CatalogFixture>({
     // Set up the fixture.
     testdata.testCaseName = testInfo.title;
 
-    var backpackContext = await browser.newContext();
+    var backpackContext = await browser.newContext({
+      baseURL: process.env.BASE_URL_BACKPACK,
+    });
     var page = await backpackContext.newPage();
 
     const homePage = new HomePage(page, testdata);
     await homePage.navigateToHomePage();
-    await homePage.openBackpack();
+    await homePage.page.getByRole('heading', { name: 'Login with eduID (NL) test' }).click();
+    //await homePage.openBackpack();
     const backpackPage = new BackpackPage(page, testdata);
 
     // Use the fixture value in the test.
@@ -59,7 +64,10 @@ export const test = base.extend<CatalogFixture>({
   /**  Used for awarding or denying badges to the student*/
   adminPage: async ({ browser, testdata }, use) => {
     // Set up the fixture.
-    var adminContext = await browser.newContext();
+
+    var adminContext = await browser.newContext({
+      baseURL: process.env.BASE_URL,
+    });
     var page = await adminContext.newPage();
 
     const homePage = new HomePage(page, testdata);

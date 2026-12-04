@@ -69,12 +69,22 @@ export class StaffMainPage extends BasePage {
   // Login methods
 
   async loginTestIdp(institution: institution, level: adminLevel) {
+    const SurfCoonnecteading = this.page.getByRole('heading', { name: 'SURFconext Test IdP' });
+    if (await SurfCoonnecteading.isVisible()) {
+      await SurfCoonnecteading.click();
+
+    }
+    
+    /*
     const idp = 'test idp';
     await this.searchField.fill(idp);
     const idpButton = await this.idpButtonLocator(idp);
     await this.page.waitForTimeout(500);
     await idpButton.click();
+    await expect(this.page.getByRole('heading', { name: 'Log in' })).toBeVisible();
+     */
     await this.usernameField.waitFor();
+   
 
     const account = await this.getStaffAccount(institution, level);
 
@@ -92,7 +102,7 @@ export class StaffMainPage extends BasePage {
       await proceedButton.click();
     }
 
-    await this.expandMenu.waitFor();
+    //await this.expandMenu.waitFor();
     await this.waitForLoadingToStop();
   }
 
@@ -185,20 +195,17 @@ export class StaffMainPage extends BasePage {
 
    async setExpireDate(name: string) {
 
-    await this.page.waitForTimeout(2000);
+    await expect(this.page.getByText(name).first()).toBeVisible();
     await this.page.getByText(name).first().click({force: true});
-   
     await this.page.getByText('Go to admin view').click();
-    
     await this.page.getByRole('link', { name: 'Edit badge class' }).click();
-    
     await this.page.locator('label').filter({ hasText: 'After' }).locator('span').first().click({force: true});
     await this.page.locator('.expiration > .select-field > .selectContainer > input').first().click({force: true});
-    await this.page.waitForTimeout(1000);
+    await expect(this.page.getByText('Days').first()).toBeVisible();
     await this.page.getByText('Days').first().click({force: true});
-    await this.page.waitForTimeout(5000);
+    await expect(this.page.getByRole('link', { name: 'Save changes' })).toBeVisible();
     await this.page.getByRole('link', { name: 'Save changes' }).click();
-    await this.page.waitForTimeout(8000);
+    await expect(this.page.getByText('Go to award view')).toBeVisible();
     await this.page.getByText('Go to award view').click({force: true}); 
     await this.page.getByRole('link', { name: 'Award edubadge(s)' }).click({force: true});
     await this.page.getByRole('link', { name: 'Badge classes' }).click({force: true});

@@ -1,7 +1,10 @@
-import { expect, Locator } from '@playwright/test';
+import test, { expect, Locator } from '@playwright/test';
 import { BasePage } from './basePage';
 import { CopyPastePage } from './copyPastePage';
 import { institution } from '../util/loginPossibilities';
+
+
+test.use({ baseURL: process.env.BASE_URL_BACKPACK });
 
 export class BackpackPage extends BasePage {
   // Navigation locators
@@ -40,6 +43,8 @@ export class BackpackPage extends BasePage {
     name: 'Confirm',
   });
 
+
+
   public async login(
     institution: institution = 'WO',
     accountNr: number = this.testdata.retryCount,
@@ -56,7 +61,44 @@ export class BackpackPage extends BasePage {
     await this.handleTermsAndConditions(this.loggedInMenu);
   }
 
+
+  public async loginBackPack(
+    institution: institution = 'WO',
+    accountNr: number = this.testdata.retryCount,
+  ) {
+
+    const account = await this.getStudentAccount(institution, accountNr);
+
+  const eduIdHeading = this.page.getByRole('heading', { name: 'Login with eduID (NL) test' });
+
+  if (await eduIdHeading.isVisible()) {
+  await eduIdHeading.click();
+  }
+
+
+    await this.usernameField.fill(account.email);
+    await this.nextButton.click();
+
+    await this.passwordField.waitFor();
+    await this.passwordField.fill(account.password);
+    await this.nextButton.click();
+
+    await this.page.waitForTimeout(1000);
+   // await this.handleTermsAndConditions(this.loggedInMenu);
+  }
+
+
+
+
     public async loginSeperated(name: string) {
+
+    const eduIdHeading = this.page.getByRole('heading', { name: 'Login with eduID (NL) test' });
+
+    if (await eduIdHeading.isVisible()) {
+    await eduIdHeading.click();
+    }
+  
+
 
     await this.usernameField.fill(name);
     await this.nextButton.click();
@@ -65,7 +107,19 @@ export class BackpackPage extends BasePage {
     await this.passwordField.fill('Password1!');
     await this.nextButton.click();
 
-    await this.handleTermsAndConditions(this.loggedInMenu);
+    await this.page.waitForTimeout(5000);
+    const ReadMoredHeading = this.page.getByRole('button', { name: 'Read more' })
+    if (await ReadMoredHeading.isVisible()) {
+      await ReadMoredHeading.dblclick();
+    }
+     await this.page.waitForTimeout(1000);
+    const AgreeHeading = this.page.getByRole('button', { name: 'I agree' })
+    if (await AgreeHeading.isVisible()) {
+      await AgreeHeading.dblclick();
+    }
+     await expect(this.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
+     
+    //await this.handleTermsAndConditions(this.loggedInMenu);
   }
 
   public async getBadgeLocator(badgeName: string): Promise<Locator> {
