@@ -12,5 +12,5 @@ import { institutionsWithoutHBOAndMBO } from '../../../util/loginPossibilities';
     await backpackPage.page.waitForTimeout(3000);
 
     // validate
-    await expect(backpackPage.page.getByRole('heading', { name: 'Your edubadges', exact: true })).toBeVisible();
+    await expect(backpackPage.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
     });

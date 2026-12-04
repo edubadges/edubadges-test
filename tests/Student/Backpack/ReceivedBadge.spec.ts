@@ -6,6 +6,8 @@ institutionsWithoutHBO.forEach((institution) => {
     backpackPage,
     adminPage,
   }) => {
+
+    
     // var
     const badgeName = 'Law and Politics';
     const studentAccount = await backpackPage.getStudentAccount(institution);
@@ -13,18 +15,19 @@ institutionsWithoutHBO.forEach((institution) => {
     // setup
     await backpackPage.login(institution);
     await adminPage.loginTestIdp(institution, 'Institution');
-    await adminPage.badgeClassPage.directAwardBadge(
+     await adminPage.badgeClassPage.directAwardBadge(
       badgeName,
       studentAccount.email,
       studentAccount.EPPN,
     );
+  
 
     // test
     await backpackPage.rejectReceivedBadge(badgeName);
 
     // validate
     await expect(
-      backpackPage.page.getByText('Edubadge is rejected'),
+      backpackPage.page.getByRole('tab', { name: 'Earned (0)' }),
     ).toBeVisible();
   });
 
@@ -33,7 +36,10 @@ institutionsWithoutHBO.forEach((institution) => {
     adminPage,
   }) => {
     // var
-    const badgeName = 'Introduction to Psychology';
+    const badgeName = 'Need extra badge name';
+    await test.fail(badgeName == 'Need extra badge name');
+    expect(badgeName != 'Need extra badge name').toBeTruthy();
+
     const unclaimedBadgeLocator = backpackPage.page
       .getByText(badgeName)
       .locator('../../..')
@@ -52,24 +58,35 @@ institutionsWithoutHBO.forEach((institution) => {
     // setup
     await backpackPage.login(institution);
     await adminPage.loginTestIdp(institution, 'Institution');
-    await adminPage.badgeClassPage.directAwardBadge(
-      badgeName,
-      studentAccount.email,
-      studentAccount.EPPN,
-    );
+    //await adminPage.badgeClassPage.directAwardBadge(
+     // badgeName,
+     // studentAccount.email,
+      //studentAccount.EPPN,
+    //);
 
     // test
     await backpackPage.reloadPage();
-    await backpackPage.openBackpack();
-    await unclaimedBadgeLocator.click();
-    await backpackPage.page.waitForTimeout(500);
-    await claimText.click();
-    await backpackPage.page.waitForTimeout(500);
-    await backpackPage.handleTermsAndConditions(confirmButton);
-    await confirmButton.click();
+    await expect(backpackPage.page.getByRole('button', { name: 'There ' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+    await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();
+    await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
+    await backpackPage.page
+      .getByRole('button', { name: 'Claim edubadge' })
+      .click();
+     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+      await backpackPage.page
+      .getByRole('button', { name: 'I have read this' })
+      .click();  
+ 
+    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+    await backpackPage.page.waitForTimeout(5000);
+    await backpackPage.reloadPage();
 
     // validate
-    await expect(succBar).toBeVisible();
+    await expect(
+      backpackPage.page.getByRole('tab', { name: 'Earned (1)' }),
+    ).toBeVisible();
   });
 
   test(`Have received ${institution} badge revoked`, async ({

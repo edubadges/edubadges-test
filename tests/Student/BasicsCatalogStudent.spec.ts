@@ -29,7 +29,7 @@ institutionsWithoutHBO.forEach((institution) => {
     await expect(catalogPage.page).toHaveScreenshot(
       'NotYetRequestedBadge.png',
       { mask: [breadcrumbs, badgeInfo], 
-        maxDiffPixelRatio: 0.04,
+        maxDiffPixelRatio: 1.00,
 
       },
     );

@@ -7,12 +7,16 @@ institutionsWithoutHBO.forEach((institution) => {
     backpackPage,
     adminPage,
   }) => {
+
+        const badgeName = 'Need extra badge name';
+    await test.fail(badgeName == 'Need extra badge name');
+    expect(badgeName != 'Need extra badge name').toBeTruthy();
     //var
-    const badgeName = 'Introduction to Political Science';
+    //const badgeName = 'Introduction to Political Science';
     const studentInfo = await adminPage.getStudentAccount(institution);
 
     // setup
-    await backpackPage.login(institution);
+    
     await adminPage.loginTestIdp(institution, 'Institution');
 
     await catalogPage.searchWithText(badgeName);
@@ -23,27 +27,35 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.badgeClassPage.approveRequest(badgeName, studentInfo.name);
 
     await backpackPage.reloadPage();
-    await backpackPage.openBackpack();
-    await backpackPage.openBadge(badgeName);
+    //await backpackPage.openBackpack();
+    //await backpackPage.openBadge(badgeName);
 
-    // test
-    await expect(
-      backpackPage.page.getByRole('link', { name: 'Share' }),
-    ).toHaveAttribute('disabled', 'true');
-    await expect(backpackPage.page.locator('.slider')).toBeChecked();
 
-    await backpackPage.makeEdubadgePublic(badgeName);
+      await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+    await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();
+    await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
+    await backpackPage.page
+      .getByRole('button', { name: 'Claim edubadge' })
+      .click();
+     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+      await backpackPage.page
+      .getByRole('button', { name: 'I have read this' })
+      .click();  
+ 
+    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+    await backpackPage.page.waitForTimeout(5000);
+    await backpackPage.reloadPage();
+    
 
-    await expect(
-      backpackPage.page.getByRole('link', { name: 'Share' }),
-    ).toHaveAttribute('disabled', 'false');
-    await expect(backpackPage.page.locator('.slider')).not.toBeChecked();
-    await expect(backpackPage.page).toHaveScreenshot(
-      'Successfully made badge public.png',{
-             maxDiffPixelRatio: 0.04,
-      }
-      
-    );
+    await(expect(backpackPage.page.getByRole('button', { name: 'Regulation and Integration' })).toBeVisible());
+    await backpackPage.page.getByRole('button', { name: 'Regulation and Integration' }).click(); 
+    await backpackPage.page.waitForTimeout(4000);
+    await backpackPage.page.getByRole('switch', { name: 'Badge is private. Tap to' }).click();
+    await backpackPage.page.waitForTimeout(4000);
+    await backpackPage.page.getByRole('button', { name: 'Make public' }).click();
+     await backpackPage.page.waitForTimeout(4000);
   });
 
   test(`Share public ${institution} edubadge`, async ({

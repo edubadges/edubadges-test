@@ -207,7 +207,9 @@ export class StaffMainPage extends BasePage {
     await this.page.getByRole('link', { name: 'Save changes' }).click();
     await expect(this.page.getByText('Go to award view')).toBeVisible();
     await this.page.getByText('Go to award view').click({force: true}); 
+    await expect(this.page.getByRole('link', { name: 'Award edubadge(s)' })).toBeVisible();
     await this.page.getByRole('link', { name: 'Award edubadge(s)' }).click({force: true});
+        await expect(this.page.getByRole('link', { name: 'Badge classes' })).toBeVisible();
     await this.page.getByRole('link', { name: 'Badge classes' }).click({force: true});
    
   }

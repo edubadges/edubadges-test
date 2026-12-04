@@ -14,14 +14,14 @@ export class BackpackPage extends BasePage {
   private readonly requestsLink = this.page.getByRole('link', {
     name: 'Edubadge requests',
   });
-  private readonly collectionsLink = this.page.getByRole('link', {
-    name: 'Collections',
+  private readonly collectionsLink = this.page.getByRole('button', {
+    name: 'Collections Tab 2 of',
   });
   private readonly archiveLink = this.page.getByRole('link', {
     name: 'Archive',
   });
-  private readonly accountLink = this.page.getByRole('link', {
-    name: 'Account',
+  private readonly accountLink = this.page.getByRole('button', {
+    name: 'Account Tab 4 of 4',
   });
   private readonly claimLink = this.page.getByRole('link', {
     name: 'Claim & Add to your backpack',
@@ -51,6 +51,11 @@ export class BackpackPage extends BasePage {
   ) {
     const account = await this.getStudentAccount(institution, accountNr);
 
+    const NLEduHeading = this.page.getByRole('heading', { name: 'Login with eduID (NL) test' });
+    if (await NLEduHeading.isVisible()) {
+      await NLEduHeading.click();
+
+    }
     await this.usernameField.fill(account.email);
     await this.nextButton.click();
 
@@ -58,7 +63,17 @@ export class BackpackPage extends BasePage {
     await this.passwordField.fill(account.password);
     await this.nextButton.click();
 
-    await this.handleTermsAndConditions(this.loggedInMenu);
+     await this.page.waitForTimeout(5000);
+    const ReadMoredHeading = this.page.getByRole('button', { name: 'Read more' })
+    if (await ReadMoredHeading.isVisible()) {
+      await ReadMoredHeading.dblclick();
+    }
+     await this.page.waitForTimeout(1000);
+    const AgreeHeading = this.page.getByRole('button', { name: 'I agree' })
+    if (await AgreeHeading.isVisible()) {
+      await AgreeHeading.dblclick();
+    }
+     await expect(this.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
   }
 
 
@@ -83,8 +98,17 @@ export class BackpackPage extends BasePage {
     await this.passwordField.fill(account.password);
     await this.nextButton.click();
 
-    await this.page.waitForTimeout(1000);
-   // await this.handleTermsAndConditions(this.loggedInMenu);
+   await this.page.waitForTimeout(5000);
+    const ReadMoredHeading = this.page.getByRole('button', { name: 'Read more' })
+    if (await ReadMoredHeading.isVisible()) {
+      await ReadMoredHeading.dblclick();
+    }
+     await this.page.waitForTimeout(1000);
+    const AgreeHeading = this.page.getByRole('button', { name: 'I agree' })
+    if (await AgreeHeading.isVisible()) {
+      await AgreeHeading.dblclick();
+    }
+     await expect(this.page.getByRole('button', { name: 'Edubadges Tab 1 of' })).toBeVisible();;
   }
 
 
@@ -98,6 +122,12 @@ export class BackpackPage extends BasePage {
     await eduIdHeading.click();
     }
   
+    const SurfConextdHeading = this.page.getByRole('heading', { name: 'Login with SURFconext Test IdP' });
+
+    if (await SurfConextdHeading.isVisible()) {
+    await SurfConextdHeading.click();
+    }
+  
 
 
     await this.usernameField.fill(name);
@@ -108,11 +138,19 @@ export class BackpackPage extends BasePage {
     await this.nextButton.click();
 
     await this.page.waitForTimeout(5000);
+
+
+      const ProceedToEdubadgesHeading = this.page.getByRole('button', { name: 'Proceed to Edubadges [' })
+    if (await ProceedToEdubadgesHeading.isVisible()) {
+      await ProceedToEdubadgesHeading.dblclick();
+    }
+     await this.page.waitForTimeout(2000);
+   
     const ReadMoredHeading = this.page.getByRole('button', { name: 'Read more' })
     if (await ReadMoredHeading.isVisible()) {
       await ReadMoredHeading.dblclick();
     }
-     await this.page.waitForTimeout(1000);
+     await this.page.waitForTimeout(2000);
     const AgreeHeading = this.page.getByRole('button', { name: 'I agree' })
     if (await AgreeHeading.isVisible()) {
       await AgreeHeading.dblclick();
@@ -136,35 +174,101 @@ export class BackpackPage extends BasePage {
       .getByText(badgeName)
       .locator('../../..');
 
-    await badgeLocator
-      .getByText('View details to claim this edubadge')
-      .waitFor();
-    await badgeLocator.click();
+    await this.page.waitForTimeout(4000);
 
-    await this.claimLink.click();
-    await this.handleTermsAndConditions(this.confirmButton);
+    await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
 
-    await this.confirmButton.click();
+    await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
+  
+ 
+    const claimEdubadgeButton = this.page.getByRole('button', { name: 'Claim edubadge' });
+    const iHaveReadThisButton = this.page.getByRole('button', { name: 'I have read this' });
+
+    if (await claimEdubadgeButton.isVisible()) {
+      await claimEdubadgeButton.click();
+    }
+
+    if (await iHaveReadThisButton.isVisible()) {
+      await iHaveReadThisButton.click();
+    }
+     await expect(this.page.getByRole('switch', { name: 'Badge is private. Tap to' })).toBeVisible();
+      await this.page
+      .getByRole('switch', { name: 'Badge is private. Tap to' })
+      .click();  
+    
+    await expect(this.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await this.page.getByRole('button', { name: 'Confirm' }).click();
+    await this.page.waitForTimeout(5000);
+    await this.reloadPage();
+    await this.page.waitForTimeout(5000);
+
+    await this.waitForLoadingToStop();
+  }
+
+  public async EditBageclaimReceivedBadge(badgeName: string) {
+    const badgeLocator = this.page
+      .locator('.name')
+      .getByText(badgeName)
+      .locator('../../..');
+
+    await this.page.waitForTimeout(4000);
+
+    await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+
+    await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
+  
+ 
+    await this.page.getByRole('img', { name: badgeName })
+      .click();
+   await expect(this.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
+    await this.page.getByRole('button', { name: 'Claim edubadge' })
+      .click();
+     await expect(this.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+      await this.page
+      .getByRole('button', { name: 'I have read this' })
+      .click();  
+     await expect(this.page.getByRole('switch', { name: 'Badge is private. Tap to' })).toBeVisible();
+      await this.page
+      .getByRole('switch', { name: 'Badge is private. Tap to' })
+      .click();  
+    await this.page.getByRole('button', { name: 'Make public' }).click();
+    await expect(this.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await this.page.getByRole('button', { name: 'Confirm' }).click();
+    await this.page.waitForTimeout(5000);
+    await this.reloadPage();
+    await this.page.waitForTimeout(5000);
+
     await this.waitForLoadingToStop();
   }
 
   public async rejectReceivedBadge(badgeName: string) {
     const badgeLocator = await this.getBadgeLocator(badgeName);
 
-    await this.page.goto('');
-    await badgeLocator.click();
-
+    await this.page.reload();
     await this.page.waitForTimeout(2000);
-    await this.rejectLink.click();
-    await this.confirmButton.click();
-    await this.waitForLoadingToStop();
+   
+    
+    
+    await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
 
+    await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
+       await this.page.getByRole('img', { name: badgeName })
+      .click();
+  
+ 
+    await expect(this.page.getByRole('button', { name: 'Decline' })).toBeVisible();
     await this.page
-      .getByText(
-        'This edubadge has been removed. You can no longer download or share this edubadge',
-      )
-      .or(this.page.getByText('Edubadge is rejected'))
-      .waitFor();
+      .getByRole('button', { name: 'Decline' })
+      .click();
+
+ 
+    await expect(this.page.getByRole('button', { name: 'Decline' })).toBeVisible();
+    await this.page
+      .getByRole('button', { name: 'Decline' })
+      .click();
+
+
+  
   }
 
   public async reacceptRejectedBadge(badgeName: string) {

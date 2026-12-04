@@ -29,10 +29,11 @@ institutionsWithoutHBO.forEach((institution) => {
 
         await backpackPage.page.waitForTimeout(5000);
         await backpackPage.reloadPage();
-        await backpackPage.openBackpack();
+        await backpackPage.page.getByRole('heading', { name: 'Login with eduID (NL) test' }).click();
+        //await backpackPage.openBackpack();
 
         // create collection
-        await backpackPage.page.getByRole('link', { name: 'Collections' }).click();
+        await backpackPage.page.getByRole('button', { name: 'Collections' }).click();
         await backpackPage.page.getByRole('link', { name: 'Create a new collection' }).click();
         await backpackPage.page.getByRole('textbox', { name: 'Name of the collection' }).fill('testcollection');
         await backpackPage.page.getByRole('textbox', { name: 'Description of the collection' }).fill('testdescript');

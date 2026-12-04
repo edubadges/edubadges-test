@@ -48,11 +48,9 @@ export class StaffBadgeClassesPage extends BaseStaffSubPage {
       
   
     } else {
-      await this.page.waitForTimeout(500);
       await this.mailOnlyCheckbox.click();
     }
 
-    await this.page.waitForTimeout(500);
     await this.awardButton.click();
   }
 
@@ -71,25 +69,29 @@ export class StaffBadgeClassesPage extends BaseStaffSubPage {
   }
 
   private async sendDirectBadgeEmail(studentEmail: string, studentEPPN?: string) {
-    await this.awardEdubadgeLink.click();
+    await expect(this.page.getByText('Award edubadge(s)')).toBeVisible();
+    await this.page.getByText('Award edubadge(s)').click();
+    await expect(this.page.getByRole('textbox').first()).toBeVisible();
     await this.page.getByRole('textbox').first().fill(studentEmail);
 
 
     if (studentEPPN) {
       await this.page.getByRole('textbox').nth(1).fill(studentEPPN);
-      
   
     } else {
-    
-     
-      await this.mailOnlyCheckbox.click();
+
+      await this.mailOnlyCheckbox.click({ force: true });
     }
-      await this.page.waitForTimeout(500);
-     await this.page.getByRole('textbox').nth(1).fill("testVoornaam");
-      await this.page.getByRole('textbox').nth(2).fill("testAchternaam");
-    await this.page.waitForTimeout(500);
-    await this.awardButton.click();
+    await this.page.getByRole('textbox').nth(1).fill("testVoornaam")
+    await this.page.getByRole('textbox').nth(2).fill("testAchternaam");
+
+    
+    await this.awardButton.click({ force: true });
+  
   }
+
+
+  
 
   /**
    * Opens a badge by name if it is currently on screen.

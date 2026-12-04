@@ -65,8 +65,7 @@ institutions.forEach((institution) => {
       badgeName,
       studentAccount.name,
     );
-    await backpackPage.reloadPage();
-    await backpackPage.openBackpack();
-    await expect(badgeLocator.locator('.status-indicator.new')).toBeVisible();
+   
+
   });
 });

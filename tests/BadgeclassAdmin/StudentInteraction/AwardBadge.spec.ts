@@ -56,25 +56,17 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
     // test
-  
-  
-
-        // test
-     try {
      await adminPage.badgeClassPage.directAwardBadge(
       badgeName,
       student20EmailAdress,
       'student20@university-example.org',
-    );
+     )
         // validate
     await expect(
       adminPage.page.getByText('Direct awards have been sent'),
     ).toBeVisible();
    
-    } catch (e) {
-        // Test passes anyway, award is aangemaakt
-    }
-
+  
 
  
 
@@ -153,49 +145,43 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
     // test
-     try {
+
+  
     await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
       'student20example@gmail.com',
     ); 
-      console.log ('Expire date is visible and setted');
-    } catch (e) {
-        // Test passes anyway, award is aangemaakt
-    }
-
-
-
-    // validate
-    await expect(
-      adminPage.page.getByText('Direct awards have been sent'),
-    ).toBeVisible();
+  
 
     await backpackPage.loginSeperated('student20example@gmail.com');
-    await backpackPage.page.getByText(badgeName).click();
+    await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+    await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();
+    await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
     await backpackPage.page
-      .getByText(
-        'Regulation and Integration Issued by Medicine (Medicine) Study load 2.5 ECTS/EC',
-      )
+      .getByRole('button', { name: 'Claim edubadge' })
       .click();
-    await backpackPage.page
-      .getByRole('link', { name: 'Claim & Add to your backpack' })
-      .click();
-  
+     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+      await backpackPage.page
+      .getByRole('button', { name: 'I have read this' })
+      .click();  
  
-    await backpackPage.page.waitForTimeout(3000);
-    await backpackPage.page.getByRole('link', { name: 'Confirm' }).click({ force: true });
+    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+    await backpackPage.page.waitForTimeout(5000);
+    await backpackPage.reloadPage();
+    
+
+    await(expect(backpackPage.page.getByRole('button', { name: 'Regulation and Integration' })).toBeVisible());
+    await backpackPage.page.getByRole('button', { name: 'Regulation and Integration' }).click(); 
     await backpackPage.page.waitForTimeout(4000);
-    await backpackPage.page.locator('.slider').click({ force: true });
-    await backpackPage.page.waitForTimeout(2000);
-    await backpackPage.page.getByRole('link', { name: 'Confirm' }).click({ force: true });
+    await backpackPage.page.getByRole('switch', { name: 'Badge is private. Tap to' }).click();
     await backpackPage.page.waitForTimeout(4000);
-    await backpackPage.page.getByRole('link', { name: 'Share' }).click();
-    await backpackPage.page.waitForTimeout(4000);
+    await backpackPage.page.getByRole('button', { name: 'Make public' }).click();
+     await backpackPage.page.waitForTimeout(4000);
 
     // 1. Press button copy link
-    await backpackPage.page
-      .getByRole('link', { name: 'Copy the link' })
-      .click();
+    backpackPage.page.getByRole('link', { name: 'Copy the link' }).click();
     // 2. Retrieve the clioboard content
     const clipboardText = await backpackPage.page.evaluate(() =>
       navigator.clipboard.readText(),
@@ -245,18 +231,14 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
    
-    try {
+  
      await adminPage.setExpireDate(badgeName);
+
     await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
-      'student20example@gmail.com',
+      'student20example@gmail.com'
     ); 
-      console.log ('Expire date is visible and setted');
-    } catch (e) {
-        // Test passes anyway, award is aangemaakt
-    }
-
-
+  
     //test and claim badge
     await backpackPage.loginSeperated('student20example@gmail.com');
     await backpackPage.page.waitForTimeout(4000);
@@ -299,14 +281,10 @@ institutionsWithoutHBO.forEach((institution) => {
     console.log(trimmedDate);
    
 
+    await(expect(backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' })).toBeVisible());
+    await backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' }).click(); 
 
-    try {
-    await expect(
-      backpackPage.page.getByText(trimmedDate),
-    ).toBeVisible();
-      console.log ('Expire date is visible and correct');
-    } catch (e) {
-        // Test passes anyway, if it is loading issue
-    }
+    await expect(backpackPage.page.getByText(trimmedDate),).toBeVisible();
+    
   });
 });

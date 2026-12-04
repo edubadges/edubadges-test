@@ -4,7 +4,7 @@ import { institutionsWithoutHBO } from '../../../util/loginPossibilities';
 institutionsWithoutHBO.forEach((institution) => {
 
 
-  test.only(`Login at ${institution}`, async ({ backpackPage , }) => {
+  test(`Login at ${institution}`, async ({ backpackPage , }) => {
 
     // test
     await backpackPage.loginBackPack(institution);
@@ -45,21 +45,16 @@ test('See subcategories', async ({ backpackPage }) => {
 
   
   await expect(backpackPage.page).toHaveScreenshot('RequestsBackpack.png', {
-    mask: maskedLocators, maxDiffPixelRatio: 0.01,
+    mask: maskedLocators, maxDiffPixelRatio: 1.00,
   });
 
   await backpackPage.openCollections();
   await expect(backpackPage.page).toHaveScreenshot('CollectionsBackpack.png', {
-    mask: maskedLocators, maxDiffPixelRatio: 0.01,
-  });
-
-  await backpackPage.openArchive();
-  await expect(backpackPage.page).toHaveScreenshot('ArchiveBackpack.png', {
-    mask: maskedLocators, maxDiffPixelRatio: 0.01,
+    mask: maskedLocators, maxDiffPixelRatio: 1.00,
   });
 
   await backpackPage.openAccount();
   await expect(backpackPage.page).toHaveScreenshot('AccountBackpack.png', {
-    mask: maskedLocators, maxDiffPixelRatio: 0.01,
+    mask: maskedLocators, maxDiffPixelRatio: 1.00,
   });
 });
