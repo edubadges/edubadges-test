@@ -31,6 +31,10 @@ export default defineConfig({
     ['junit', { outputFile: 'test-results.xml' }],
   ],
   timeout: 2 * 60 * 1000, // 2 minutes
+  expect: {
+    // Maximum time expect() should wait for the condition to be met.
+    timeout: 10000
+  },
 
   // Use platform-agnostic snapshots
   snapshotPathTemplate:
