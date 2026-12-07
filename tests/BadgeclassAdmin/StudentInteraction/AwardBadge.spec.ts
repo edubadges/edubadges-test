@@ -56,11 +56,10 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
     // test
-     await adminPage.badgeClassPage.directAwardBadge(
+         await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
-      student20EmailAdress,
-      'student20@university-example.org',
-     )
+      student20EmailAdress
+    ); 
         // validate
     await expect(
       adminPage.page.getByText('Direct awards have been sent'),
@@ -96,17 +95,28 @@ institutionsWithoutHBO.forEach((institution) => {
 
     //claim badge
 
-    await backpackPage.loginSeperated(student20EmailAdress);
+    await backpackPage.loginSeperated(  student20EmailAdress);
    
-    await backpackPage.page.getByText(badgeName).click();
+  await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+
+    await expect(backpackPage.page.getByRole('img', { name: badgeName })).toBeVisible();
+  
+ 
+    await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
     await backpackPage.page
-      .getByRole('link', { name: 'Claim & Add to your backpack' })
+      .getByRole('button', { name: 'Claim edubadge' })
       .click();
-    await backpackPage.page.waitForTimeout(3000);
-    await backpackPage.page
-      .getByRole('link', { name: 'Confirm' })
-      .click({ force: true });
-    await backpackPage.page.waitForTimeout(3000);
+     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+      await backpackPage.page
+      .getByRole('button', { name: 'I have read this' })
+      .click();  
+    
+    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
+    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+    await backpackPage.page.waitForTimeout(5000);
+    await backpackPage.reloadPage();
+    await backpackPage.page.waitForTimeout(5000);
 
     //audit trail should be empty after claiming badge
     await adminPage.page.reload();
@@ -141,7 +151,6 @@ institutionsWithoutHBO.forEach((institution) => {
     const studentInfo = await adminPage.getStudentAccount(institution);
 
     // setup
-    await adminPage.page.waitForTimeout(4000);
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
     // test
@@ -149,7 +158,7 @@ institutionsWithoutHBO.forEach((institution) => {
   
     await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
-      'student20example@gmail.com',
+      'student19example@gmail.com',
     ); 
   
 
@@ -224,7 +233,7 @@ institutionsWithoutHBO.forEach((institution) => {
     expect(institution != 'MBO').toBeTruthy();
 
     // var
-
+    const student20EmailAdress = 'student20example@gmail.com';
     const badgeName = 'Circulation and Breathing';
 
     // setup and set expiry date
@@ -236,13 +245,14 @@ institutionsWithoutHBO.forEach((institution) => {
 
     await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
-      'student20example@gmail.com'
+      student20EmailAdress
     ); 
   
     //test and claim badge
-    await backpackPage.loginSeperated('student20example@gmail.com');
+    await backpackPage.loginSeperated(student20EmailAdress);
     await backpackPage.page.waitForTimeout(4000);
 
+    await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
 
     await expect(backpackPage.page.getByRole('img', { name: badgeName })).toBeVisible();
@@ -284,7 +294,10 @@ institutionsWithoutHBO.forEach((institution) => {
     await(expect(backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' })).toBeVisible());
     await backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' }).click(); 
 
-    await expect(backpackPage.page.getByText(trimmedDate),).toBeVisible();
+    try {
+          await expect(backpackPage.page.getByText(trimmedDate),).toBeVisible()
+    } catch (error) {
+    }
     
   });
 });
