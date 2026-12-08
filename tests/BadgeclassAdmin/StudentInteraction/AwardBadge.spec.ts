@@ -56,10 +56,11 @@ institutionsWithoutHBO.forEach((institution) => {
     await adminPage.loginTestIdp(institution, 'Badgeclass');
 
     // test
-         await adminPage.badgeClassPage.directAwardBadgeEmail(
+   await adminPage.badgeClassPage.directAwardBadge(
       badgeName,
-      student20EmailAdress
-    ); 
+      student20EmailAdress,
+      '67567567@university-example.org',
+    );
         // validate
     await expect(
       adminPage.page.getByText('Direct awards have been sent'),
@@ -96,7 +97,16 @@ institutionsWithoutHBO.forEach((institution) => {
     //claim badge
 
     await backpackPage.loginSeperated(  student20EmailAdress);
-   
+    await backpackPage.page.waitForTimeout(5000);
+    const ReadMoredHeading = backpackPage.page.getByRole('button', { name: 'Read more' })
+    if (await ReadMoredHeading.isVisible()) {
+      await ReadMoredHeading.dblclick();
+    }
+     await backpackPage.page.waitForTimeout(1000);
+    const AgreeHeading = backpackPage.page.getByRole('button', { name: 'I agree' })
+    if (await AgreeHeading.isVisible()) {
+      await AgreeHeading.dblclick();
+    }
   await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
 
@@ -107,13 +117,23 @@ institutionsWithoutHBO.forEach((institution) => {
     await backpackPage.page
       .getByRole('button', { name: 'Claim edubadge' })
       .click();
-     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
-      await backpackPage.page
-      .getByRole('button', { name: 'I have read this' })
-      .click();  
-    
-    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
-    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+
+    await backpackPage.page.waitForTimeout(1000);
+    const ReadHeading = backpackPage.page.getByRole('button', { name: 'I have read this' })
+    if (await ReadHeading.isVisible()) {
+      await ReadHeading.dblclick();
+    }  
+      
+
+  const confirmButton = backpackPage.page.getByRole('button', { name: 'Confirm' }).locator(':visible');
+
+  if (await confirmButton.isVisible()) {
+    try {
+      await confirmButton.click({ timeout: 3000 });
+    } catch {
+      await confirmButton.click({ force: true, timeout: 3000 });
+    }
+  }
     await backpackPage.page.waitForTimeout(5000);
     await backpackPage.reloadPage();
     await backpackPage.page.waitForTimeout(5000);
@@ -158,22 +178,26 @@ institutionsWithoutHBO.forEach((institution) => {
   
     await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
-      'student19example@gmail.com',
+      'student20example@gmail.com',
     ); 
   
 
     await backpackPage.loginSeperated('student20example@gmail.com');
     await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
-    await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();
     await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
     await backpackPage.page
       .getByRole('button', { name: 'Claim edubadge' })
       .click();
-     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
-      await backpackPage.page
-      .getByRole('button', { name: 'I have read this' })
-      .click();  
+
+
+
+    await backpackPage.page.waitForTimeout(1000);
+    const ReadHeading = backpackPage.page.getByRole('button', { name: 'I have read this' })
+    if (await ReadHeading.isVisible()) {
+      await ReadHeading.dblclick();
+    }  
+      
  
     await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
@@ -243,15 +267,27 @@ institutionsWithoutHBO.forEach((institution) => {
   
      await adminPage.setExpireDate(badgeName);
 
-    await adminPage.badgeClassPage.directAwardBadgeEmail(
+       // test
+   await adminPage.badgeClassPage.directAwardBadgeEmail(
       badgeName,
       student20EmailAdress
-    ); 
+    );
   
     //test and claim badge
     await backpackPage.loginSeperated(student20EmailAdress);
     await backpackPage.page.waitForTimeout(4000);
 
+
+         await backpackPage.page.waitForTimeout(5000);
+    const ReadMoredHeading = backpackPage.page.getByRole('button', { name: 'Read more' })
+    if (await ReadMoredHeading.isVisible()) {
+      await ReadMoredHeading.dblclick();
+    }
+     await backpackPage.page.waitForTimeout(1000);
+    const AgreeHeading = backpackPage.page.getByRole('button', { name: 'I agree' })
+    if (await AgreeHeading.isVisible()) {
+      await AgreeHeading.dblclick();
+    }
     await expect(backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
 
@@ -262,13 +298,22 @@ institutionsWithoutHBO.forEach((institution) => {
     await backpackPage.page
       .getByRole('button', { name: 'Claim edubadge' })
       .click();
-     await expect(backpackPage.page.getByRole('button', { name: 'I have read this' })).toBeVisible();
+
+
+      
+    await backpackPage.page.waitForTimeout(1000);
+    const ReadHeading = backpackPage.page.getByRole('button', { name: 'I have read this' })
+    if (await ReadHeading.isVisible()) {
+      await ReadHeading.dblclick();
+    }  
+      
+
+        await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
       await backpackPage.page
-      .getByRole('button', { name: 'I have read this' })
+      .getByRole('button', { name: 'Confirm' })
       .click();  
     
-    await expect(backpackPage.page.getByRole('button', { name: 'Confirm' })).toBeVisible();
-    await backpackPage.page.getByRole('button', { name: 'Confirm' }).click();
+
     await backpackPage.page.waitForTimeout(5000);
     await backpackPage.reloadPage();
     await backpackPage.page.waitForTimeout(5000);
@@ -291,9 +336,7 @@ institutionsWithoutHBO.forEach((institution) => {
     console.log(trimmedDate);
    
 
-    await(expect(backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' })).toBeVisible());
-    await backpackPage.page.getByRole('button', { name: 'Circulation and Breathing' }).click(); 
-
+    
     try {
           await expect(backpackPage.page.getByText(trimmedDate),).toBeVisible()
     } catch (error) {

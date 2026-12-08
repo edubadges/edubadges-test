@@ -82,12 +82,19 @@ export class StaffBadgeClassesPage extends BaseStaffSubPage {
 
       await this.mailOnlyCheckbox.click({ force: true });
     }
-    await this.page.getByRole('textbox').nth(1).fill("testVoornaam")
-    await this.page.getByRole('textbox').nth(2).fill("testAchternaam");
 
-    
-    await this.awardButton.click({ force: true });
-  
+    await this.page.getByRole('textbox').nth(1).fill("testVoornaam")
+
+   const achternaamInput = this.page.getByRole('textbox').nth(2);
+
+    await achternaamInput.fill('testAchternaam');
+
+    await achternaamInput.blur(); // Fires blur/focusout to trigger Svelte form validation
+
+    // Wait for the button to become enabled instead of forcing a click on a disabled button
+    await expect(this.awardButton).toBeEnabled();
+    await this.awardButton.click();
+
   }
 
 
