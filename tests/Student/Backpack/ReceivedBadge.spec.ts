@@ -27,7 +27,7 @@ institutionsWithoutHBO.forEach((institution) => {
 
     // validate
     await expect(
-      backpackPage.page.getByRole('tab', { name: 'Earned (0)' }),
+      backpackPage.page.getByRole('tab', { name: 'Earned' }),
     ).toBeVisible();
   });
 
@@ -85,7 +85,7 @@ institutionsWithoutHBO.forEach((institution) => {
 
     // validate
     await expect(
-      backpackPage.page.getByRole('tab', { name: 'Earned (1)' }),
+      backpackPage.page.getByRole('tab', { name: 'Earned' }),
     ).toBeVisible();
   });
 

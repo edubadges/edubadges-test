@@ -31,6 +31,8 @@ institutions.forEach((institution) => {
 
     await backpackPage.reloadPage();
     await backpackPage.openBadgeRequests();
+
+    await backpackPage.page.waitForTimeout(2000);
     await expect(
       badgeLocator.locator('.status-indicator.denied'),
     ).toBeVisible();
@@ -61,6 +63,7 @@ institutions.forEach((institution) => {
 
     // test
     await adminPage.goToBadgeClasses();
+  
     await adminPage.badgeClassPage.approveRequest(
       badgeName,
       studentAccount.name,
