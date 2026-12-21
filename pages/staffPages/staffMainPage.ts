@@ -150,7 +150,6 @@ export class StaffMainPage extends BasePage {
 
     if (await consentButtonLocator.isVisible()) {
       await consentButtonLocator.click();
-      await this.expandMenu.waitFor();
     }
   }
 

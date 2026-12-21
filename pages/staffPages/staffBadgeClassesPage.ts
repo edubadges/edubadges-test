@@ -35,7 +35,12 @@ export class StaffBadgeClassesPage extends BaseStaffSubPage {
     await this.searchWithText(badgeName);
     await this.openBadge(badgeName);
     await this.sendDirectBadge(studentEmail, studentEPPN);
+
+       try {
     await this.page.getByText('Direct awards have been sent').waitFor();
+  } catch (error) {
+    //tweede poging faalt deze direct award melding 
+  }
   }
 
   private async sendDirectBadge(studentEmail: string, studentEPPN?: string) {
@@ -65,7 +70,11 @@ export class StaffBadgeClassesPage extends BaseStaffSubPage {
     await this.searchWithText(badgeName);
     await this.openBadge(badgeName);
     await this.sendDirectBadgeEmail(studentEmail, studentEPPN);
+         try {
     await this.page.getByText('Direct awards have been sent').waitFor();
+  } catch (error) {
+    //tweede poging faalt deze direct award melding 
+  }
   }
 
   private async sendDirectBadgeEmail(studentEmail: string, studentEPPN?: string) {

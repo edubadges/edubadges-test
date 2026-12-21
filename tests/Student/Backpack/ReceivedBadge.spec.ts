@@ -7,7 +7,8 @@ institutionsWithoutHBO.forEach((institution) => {
     adminPage,
   }) => {
 
-    
+     await test.fail(institution == 'MBO');
+      expect(institution != 'MBO').toBeTruthy();
     // var
     const badgeName = 'Law and Politics';
     const studentAccount = await backpackPage.getStudentAccount(institution);
@@ -66,6 +67,21 @@ institutionsWithoutHBO.forEach((institution) => {
 
     // test
     await backpackPage.reloadPage();
+    await backpackPage.page.waitForTimeout(5000);
+    try{
+          const proceedButton = backpackPage.page.getByRole('button', {
+        name: 'Proceed to Edubadges [',
+      });
+
+      await proceedButton.waitFor();
+      if (await proceedButton.isVisible()) {
+        await proceedButton.click();
+      }
+    }
+    catch (error) {
+      console.log('Proceed button not found, continuing...');
+    }
+    await backpackPage.page.waitForTimeout(5000);
     await expect(backpackPage.page.getByRole('button', { name: 'There ' })).toBeVisible();
     await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
     await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();

@@ -29,6 +29,7 @@ institutionsWithoutHBO.forEach((institution) => {
 
         await backpackPage.page.waitForTimeout(5000);
         await backpackPage.reloadPage();
+        await backpackPage.page.waitForTimeout(5000);
         await backpackPage.page.getByRole('heading', { name: 'Login with eduID (NL) test' }).click();
         //await backpackPage.openBackpack();
 

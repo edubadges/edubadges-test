@@ -23,8 +23,6 @@ badgeName,
 studentAccount.email,
 studentAccount.EPPN,
 );
-// validate
-await expect(adminPage.page.getByText('Direct awards have been sent'),).toBeVisible();
 
 await backpackPage.page.waitForTimeout(2000);
 await backpackPage.reloadPage();

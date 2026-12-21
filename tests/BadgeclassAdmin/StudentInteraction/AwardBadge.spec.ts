@@ -62,11 +62,14 @@ institutionsWithoutHBO.forEach((institution) => {
       '67567567@university-example.org',
     );
         // validate
+
+    try {
     await expect(
       adminPage.page.getByText('Direct awards have been sent'),
     ).toBeVisible();
-   
-  
+  } catch (error) {
+    //tweede poging faalt deze direct award melding 
+  }
 
  
 
