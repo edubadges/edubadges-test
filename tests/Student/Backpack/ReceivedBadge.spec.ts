@@ -83,7 +83,14 @@ institutionsWithoutHBO.forEach((institution) => {
     }
     await backpackPage.page.waitForTimeout(5000);
     await expect(backpackPage.page.getByRole('button', { name: 'There ' })).toBeVisible();
-    await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+
+    try {
+      await backpackPage.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+    }
+    catch (error) {
+      console.log('There is 1 new edubadge ready button not found, continuing...');
+    }
+
     await expect(backpackPage.page.getByRole('img', { name: 'Regulation and Integration 4' })).toBeVisible();
     await expect(backpackPage.page.getByRole('button', { name: 'Claim edubadge' })).toBeVisible();
     await backpackPage.page

@@ -102,7 +102,6 @@ export class StaffMainPage extends BasePage {
       await proceedButton.click();
     }
 
-    //await this.expandMenu.waitFor();
     await this.waitForLoadingToStop();
   }
 
@@ -150,6 +149,7 @@ export class StaffMainPage extends BasePage {
 
     if (await consentButtonLocator.isVisible()) {
       await consentButtonLocator.click();
+
     }
   }
 

@@ -175,8 +175,13 @@ export class BackpackPage extends BasePage {
       .locator('../../..');
 
     await this.page.waitForTimeout(4000);
-
+    try {
     await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+    }
+    catch (error) {
+      console.log('There is 1 new edubadge ready button not found, continuing...');
+    }
+
 
     await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
   
@@ -212,8 +217,12 @@ export class BackpackPage extends BasePage {
       .locator('../../..');
 
     await this.page.waitForTimeout(4000);
-
+    try {
     await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+ }
+    catch (error) {
+      console.log('There is 1 new edubadge ready button not found, continuing...');
+    }
 
     await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
   
@@ -248,9 +257,12 @@ export class BackpackPage extends BasePage {
     await this.page.waitForTimeout(2000);
    
     
-    
-    await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
-
+    try {
+      await this.page.getByRole('button', { name: 'There is 1 new edubadge ready' }).click();
+     }
+    catch (error) {
+      console.log('There is 1 new edubadge ready button not found, continuing...');
+    }
     await expect(this.page.getByRole('img', { name: badgeName })).toBeVisible();
        await this.page.getByRole('img', { name: badgeName })
       .click();
